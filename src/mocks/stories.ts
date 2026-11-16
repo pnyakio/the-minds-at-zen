@@ -1,0 +1,96 @@
+import { images } from "@/assets/images";
+import type { Confession, Story } from "@/types";
+
+export const stories: Story[] = [
+  {
+    id: "s1",
+    slug: "the-year-i-stopped-pretending",
+    title: "The year I stopped pretending I was fine",
+    intro: "For a long time ‘I'm fine’ was my whole vocabulary. This is what changed when I finally said more.",
+    format: "Healing Out Loud",
+    theme: "Burnout",
+    authorNickname: "wanjiku.writes",
+    readMinutes: 6,
+    image: images.storyRain,
+    body: [
+      "I was the friend everyone called. The reliable one. Somewhere along the way I forgot that reliable people get tired too.",
+      "It started small — not wanting to reply to messages, sleeping through weekends. I called it laziness. It wasn't.",
+      "The first time I told a friend the truth, I expected her to be disappointed. Instead she said, ‘Me too.’ That sentence changed everything.",
+    ],
+    lessons: ["Rest is not something you earn.", "Saying ‘I'm not okay’ often opens the door for someone else.", "Asking for help is a skill, and skills get easier with practice."],
+  },
+  {
+    id: "s2",
+    slug: "i-wish-i-knew-about-money-at-22",
+    title: "I wish I knew this about money at 22",
+    intro: "No one told me that my first salary would teach me more about my emotions than about finance.",
+    format: "I Wish I Knew…",
+    theme: "Money",
+    authorNickname: "brian_k",
+    readMinutes: 5,
+    image: images.learnMoney,
+    body: [
+      "My first payslip felt like freedom. By the 15th of every month it felt like panic.",
+      "I wasn't bad with numbers. I was spending to feel better, to keep up, to prove something.",
+      "What helped wasn't a spreadsheet. It was noticing why I spent — and being honest about it.",
+    ],
+    lessons: ["Track feelings alongside spending.", "An emergency fund is peace of mind, not a luxury.", "Comparison is expensive."],
+  },
+  {
+    id: "s3",
+    slug: "walking-back-to-myself",
+    title: "Walking back to myself",
+    intro: "After a difficult loss, I started taking morning walks. I didn't expect them to become a kind of therapy.",
+    format: "What Life Taught Me",
+    theme: "Grief",
+    authorNickname: "amani",
+    readMinutes: 7,
+    image: images.storyRoad,
+    body: [
+      "Grief doesn't follow a schedule. Some days I was fine; others I couldn't get out of bed.",
+      "A friend suggested walking. Not to fix anything — just to move. So I walked, every morning, the same road.",
+      "Slowly, the road became a place where I could feel things without being overwhelmed by them.",
+    ],
+    lessons: ["Healing isn't linear.", "Routine can hold you when you can't hold yourself.", "Grief is love with nowhere to go."],
+  },
+  {
+    id: "s4",
+    slug: "what-therapy-actually-felt-like",
+    title: "What my first therapy session actually felt like",
+    intro: "I was terrified. Here's what I wish someone had told me before I walked in.",
+    format: "I Wish I Knew…",
+    theme: "Getting support",
+    authorNickname: "anonymous",
+    readMinutes: 4,
+    body: [
+      "I rehearsed what I'd say on the way there. None of it came out the way I planned. That was okay.",
+      "It felt less like being analysed and more like being listened to.",
+    ],
+    lessons: ["You don't need the right words.", "It's okay to look for a better fit.", "The first step is the hardest."],
+  },
+  {
+    id: "s5",
+    slug: "learning-to-say-no",
+    title: "Learning to say no without explaining",
+    intro: "Boundaries felt selfish to me — until I realised they made me a better friend.",
+    format: "What Life Taught Me",
+    theme: "Boundaries",
+    authorNickname: "zuri.m",
+    readMinutes: 5,
+    image: images.learnRelationships,
+    body: [
+      "I used to give long explanations every time I declined something, as if I needed permission.",
+      "Now I say, ‘I can't make it, but thank you for thinking of me.’ That's it.",
+    ],
+    lessons: ["‘No’ is a complete sentence.", "Boundaries protect relationships.", "People who love you will adjust."],
+  },
+];
+
+export const confessions: Confession[] = [
+  { id: "c1", text: "I smile through every family dinner and cry in the car afterwards. I don't know how to tell them.", postedAs: "anonymous", mood: "Heavy", hugs: 214, postedAgo: "2h" },
+  { id: "c2", text: "I'm proud of myself for going to bed at 10pm three nights in a row. Small wins count, right?", postedAs: "nickname", nickname: "slowmornings", mood: "Hopeful", hugs: 389, postedAgo: "5h" },
+  { id: "c3", text: "Everyone thinks I have my life together because I have a good job. I feel completely lost.", postedAs: "anonymous", mood: "Lost", hugs: 502, postedAgo: "9h" },
+  { id: "c4", text: "I finally forgave my dad. Not for him — for me. It felt like putting down a bag I've carried for ten years.", postedAs: "nickname", nickname: "kibet", mood: "Lighter", hugs: 761, postedAgo: "1d" },
+  { id: "c5", text: "I miss who I was before I started comparing myself to everyone online.", postedAs: "anonymous", mood: "Reflective", hugs: 298, postedAgo: "1d" },
+  { id: "c6", text: "I asked for help at work today. Nobody judged me. I was so scared for nothing.", postedAs: "anonymous", mood: "Relieved", hugs: 445, postedAgo: "2d" },
+];
