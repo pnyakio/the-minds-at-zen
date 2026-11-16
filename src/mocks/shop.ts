@@ -1,0 +1,148 @@
+import { images } from "@/assets/images";
+import { siteConfig } from "@/config/site";
+import type { Price, Product, ProductCategory } from "@/types";
+
+/** Placeholder price helper. Real pricing has not been supplied yet. */
+const tbc = (amount: number): Price => ({ amount, currency: siteConfig.currency, isPlaceholder: true });
+
+export const categories: ProductCategory[] = [
+  { slug: "hoodies", name: "Hoodies", tagline: "Heavyweight comfort for slow mornings and long talks.", image: images.hoodieOlive, tone: "olive" },
+  { slug: "sweatshirts", name: "Sweatshirts", tagline: "Soft crewnecks in grounded, earthy tones.", image: images.sweatshirtFlat, tone: "linen" },
+  { slug: "t-shirts", name: "T-shirts", tagline: "Everyday cotton tees that wear their meaning quietly.", image: images.teeHoney, tone: "honey" },
+  { slug: "tote-bags", name: "Tote bags", tagline: "Carry what matters. Leave the rest.", image: images.toteCanvas, tone: "clay" },
+  { slug: "affirmation-cards", name: "Affirmation cards", tagline: "A daily deck of gentle words. Not released yet.", image: images.affirmationCards, tone: "lemon", comingSoon: true },
+];
+
+const apparelSizes = ["XS", "S", "M", "L", "XL", "XXL"];
+
+export const products: Product[] = [
+  {
+    id: "p-hoodie-grove",
+    slug: "grove-hoodie",
+    name: "The Grove Hoodie",
+    category: "hoodies",
+    shortDescription: "Brushed-fleece hoodie with an embroidered MAZ sun.",
+    description:
+      "Named after the olive groves that inspired our palette, the Grove Hoodie is made for the in-between moments — journaling on the balcony, a walk after a hard day, a long conversation with a friend.",
+    details: ["Heavyweight brushed fleece", "Embroidered MAZ sun on chest", "Relaxed, unisex fit", "Double-lined hood with flat drawcords"],
+    price: tbc(4500),
+    images: [images.hoodieOlive, images.hoodieLifestyle],
+    sizes: apparelSizes,
+    colours: [
+      { name: "Olive Grove", swatch: "olive" },
+      { name: "Espresso Earth", swatch: "espresso" },
+    ],
+    status: "available",
+    featured: true,
+  },
+  {
+    id: "p-hoodie-dusk",
+    slug: "dusk-hoodie",
+    name: "The Dusk Hoodie",
+    category: "hoodies",
+    shortDescription: "A deep espresso hoodie for evening reflection.",
+    description: "The colour of strong coffee and late conversations. Same heavyweight fleece as the Grove, with a quieter tone.",
+    details: ["Heavyweight brushed fleece", "Tonal embroidered sun", "Kangaroo pocket", "Ribbed cuffs and hem"],
+    price: tbc(4500),
+    images: [images.hoodieLifestyle, images.hoodieOlive],
+    sizes: apparelSizes,
+    colours: [{ name: "Espresso Earth", swatch: "espresso" }],
+    status: "available",
+  },
+  {
+    id: "p-sweat-linen",
+    slug: "linen-crewneck",
+    name: "Warm Linen Crewneck",
+    category: "sweatshirts",
+    shortDescription: "A soft crewneck in our signature linen tone.",
+    description:
+      "Light enough for Nairobi mornings, warm enough for evenings in. A calm neutral that pairs with everything — and a small honey sun to remind you to pause.",
+    details: ["Midweight cotton-blend fleece", "Embroidered honey sun", "Dropped shoulders", "Ribbed collar, cuffs and hem"],
+    price: tbc(3800),
+    images: [images.sweatshirtFlat, images.sweatshirtLifestyle],
+    sizes: apparelSizes,
+    colours: [
+      { name: "Warm Linen", swatch: "linen" },
+      { name: "Lemon Cream", swatch: "lemon" },
+    ],
+    status: "available",
+    featured: true,
+  },
+  {
+    id: "p-sweat-reflect",
+    slug: "reflect-crewneck",
+    name: "Reflect Crewneck",
+    category: "sweatshirts",
+    shortDescription: "Our journaling-day sweatshirt, with ‘reflect’ stitched at the cuff.",
+    description: "A small word on the cuff you only notice when you look down — a nudge to check in with yourself.",
+    details: ["Midweight fleece", "Stitched cuff detail", "Unisex relaxed fit"],
+    price: tbc(3800),
+    images: [images.sweatshirtLifestyle, images.sweatshirtFlat],
+    sizes: apparelSizes,
+    colours: [{ name: "Warm Linen", swatch: "linen" }],
+    status: "available",
+  },
+  {
+    id: "p-tee-honey",
+    slug: "honey-tee",
+    name: "Golden Honey Tee",
+    category: "t-shirts",
+    shortDescription: "Heavy cotton tee in a warm, sunlit honey.",
+    description: "A tee that feels like late afternoon light. Garment-dyed for a soft, lived-in hand from the first wear.",
+    details: ["100% heavyweight cotton", "Garment-dyed", "Tonal sun embroidery", "Boxy, modern fit"],
+    price: tbc(2200),
+    images: [images.teeHoney, images.teeLifestyle],
+    sizes: apparelSizes,
+    colours: [
+      { name: "Golden Honey", swatch: "honey" },
+      { name: "Olive Grove", swatch: "olive" },
+      { name: "Lemon Cream", swatch: "lemon" },
+    ],
+    status: "available",
+    featured: true,
+  },
+  {
+    id: "p-tee-growth",
+    slug: "growth-tee",
+    name: "Grow Slowly Tee",
+    category: "t-shirts",
+    shortDescription: "A reminder that growth is allowed to take time.",
+    description: "Everyday cotton with a small back-neck print: ‘grow slowly’. For people learning to be patient with themselves.",
+    details: ["100% cotton", "Back-neck print", "Regular fit"],
+    price: tbc(2200),
+    images: [images.teeLifestyle, images.teeHoney],
+    sizes: apparelSizes,
+    colours: [{ name: "Golden Honey", swatch: "honey" }],
+    status: "available",
+  },
+  {
+    id: "p-tote-canvas",
+    slug: "everyday-tote",
+    name: "The Everyday Tote",
+    category: "tote-bags",
+    shortDescription: "Natural canvas with espresso handles.",
+    description: "Sturdy enough for the market, your journal and a book you keep meaning to finish. Carry what matters.",
+    details: ["Heavy natural canvas", "Espresso webbing handles", "Inner slip pocket", "Fits a 15″ laptop"],
+    price: tbc(1800),
+    images: [images.toteCanvas, images.teeLifestyle],
+    sizes: ["One size"],
+    colours: [{ name: "Natural", swatch: "linen" }],
+    status: "available",
+    featured: true,
+  },
+  {
+    id: "p-affirmation-deck",
+    slug: "affirmation-deck",
+    name: "MAZ Affirmation Deck",
+    category: "affirmation-cards",
+    shortDescription: "A deck of gentle daily affirmations. Coming soon.",
+    description:
+      "We're still writing and testing these cards with our community. When they're ready, each one will offer a short affirmation and a reflection prompt.",
+    details: ["Coming soon", "Not yet available to purchase"],
+    price: tbc(0),
+    images: [images.affirmationCards],
+    sizes: [],
+    colours: [],
+    status: "coming-soon",
+  },
+];
