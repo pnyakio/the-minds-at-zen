@@ -11,11 +11,17 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as ZenRouteImport } from './routes/zen'
 import { Route as ShopIndexRouteImport } from './routes/shop.index'
 import { Route as ShopCartRouteImport } from './routes/shop.cart'
 import { Route as ShopCheckoutRouteImport } from './routes/shop.checkout'
+import { Route as ZenIndexRouteImport } from './routes/zen.index'
 import { Route as ShopCategorySlugRouteImport } from './routes/shop.category.$slug'
 import { Route as ShopProductSlugRouteImport } from './routes/shop.product.$slug'
+import { Route as ZenLearnIndexRouteImport } from './routes/zen.learn.index'
+import { Route as ZenLearnSlugRouteImport } from './routes/zen.learn.$slug'
+import { Route as ZenStoriesIndexRouteImport } from './routes/zen.stories.index'
+import { Route as ZenStoriesSlugRouteImport } from './routes/zen.stories.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -25,6 +31,11 @@ const IndexRoute = IndexRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ZenRoute = ZenRouteImport.update({
+  id: '/zen',
+  path: '/zen',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ShopIndexRoute = ShopIndexRouteImport.update({
@@ -42,6 +53,11 @@ const ShopCheckoutRoute = ShopCheckoutRouteImport.update({
   path: '/shop/checkout',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ZenIndexRoute = ZenIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ZenRoute,
+} as any)
 const ShopCategorySlugRoute = ShopCategorySlugRouteImport.update({
   id: '/shop/category/$slug',
   path: '/shop/category/$slug',
@@ -52,15 +68,41 @@ const ShopProductSlugRoute = ShopProductSlugRouteImport.update({
   path: '/shop/product/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ZenLearnIndexRoute = ZenLearnIndexRouteImport.update({
+  id: '/learn/',
+  path: '/learn/',
+  getParentRoute: () => ZenRoute,
+} as any)
+const ZenLearnSlugRoute = ZenLearnSlugRouteImport.update({
+  id: '/learn/$slug',
+  path: '/learn/$slug',
+  getParentRoute: () => ZenRoute,
+} as any)
+const ZenStoriesIndexRoute = ZenStoriesIndexRouteImport.update({
+  id: '/stories/',
+  path: '/stories/',
+  getParentRoute: () => ZenRoute,
+} as any)
+const ZenStoriesSlugRoute = ZenStoriesSlugRouteImport.update({
+  id: '/stories/$slug',
+  path: '/stories/$slug',
+  getParentRoute: () => ZenRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/zen': typeof ZenRouteWithChildren
   '/shop/cart': typeof ShopCartRoute
   '/shop/checkout': typeof ShopCheckoutRoute
   '/shop/': typeof ShopIndexRoute
+  '/zen/': typeof ZenIndexRoute
   '/shop/category/$slug': typeof ShopCategorySlugRoute
   '/shop/product/$slug': typeof ShopProductSlugRoute
+  '/zen/learn/$slug': typeof ZenLearnSlugRoute
+  '/zen/stories/$slug': typeof ZenStoriesSlugRoute
+  '/zen/learn/': typeof ZenLearnIndexRoute
+  '/zen/stories/': typeof ZenStoriesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -68,29 +110,46 @@ export interface FileRoutesByTo {
   '/shop/cart': typeof ShopCartRoute
   '/shop/checkout': typeof ShopCheckoutRoute
   '/shop': typeof ShopIndexRoute
+  '/zen': typeof ZenIndexRoute
   '/shop/category/$slug': typeof ShopCategorySlugRoute
   '/shop/product/$slug': typeof ShopProductSlugRoute
+  '/zen/learn/$slug': typeof ZenLearnSlugRoute
+  '/zen/stories/$slug': typeof ZenStoriesSlugRoute
+  '/zen/learn': typeof ZenLearnIndexRoute
+  '/zen/stories': typeof ZenStoriesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/zen': typeof ZenRouteWithChildren
   '/shop/cart': typeof ShopCartRoute
   '/shop/checkout': typeof ShopCheckoutRoute
   '/shop/': typeof ShopIndexRoute
+  '/zen/': typeof ZenIndexRoute
   '/shop/category/$slug': typeof ShopCategorySlugRoute
   '/shop/product/$slug': typeof ShopProductSlugRoute
+  '/zen/learn/$slug': typeof ZenLearnSlugRoute
+  '/zen/stories/$slug': typeof ZenStoriesSlugRoute
+  '/zen/learn/': typeof ZenLearnIndexRoute
+  '/zen/stories/': typeof ZenStoriesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/about'
+    | '/zen'
     | '/shop/cart'
     | '/shop/checkout'
     | '/shop/'
+    | '/zen/'
     | '/shop/category/$slug'
     | '/shop/product/$slug'
+    | '/zen/learn/$slug'
+    | '/zen/stories/$slug'
+    | '/zen/learn/'
+    | '/zen/stories/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -98,22 +157,34 @@ export interface FileRouteTypes {
     | '/shop/cart'
     | '/shop/checkout'
     | '/shop'
+    | '/zen'
     | '/shop/category/$slug'
     | '/shop/product/$slug'
+    | '/zen/learn/$slug'
+    | '/zen/stories/$slug'
+    | '/zen/learn'
+    | '/zen/stories'
   id:
     | '__root__'
     | '/'
     | '/about'
+    | '/zen'
     | '/shop/cart'
     | '/shop/checkout'
     | '/shop/'
+    | '/zen/'
     | '/shop/category/$slug'
     | '/shop/product/$slug'
+    | '/zen/learn/$slug'
+    | '/zen/stories/$slug'
+    | '/zen/learn/'
+    | '/zen/stories/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  ZenRoute: typeof ZenRouteWithChildren
   ShopCartRoute: typeof ShopCartRoute
   ShopCheckoutRoute: typeof ShopCheckoutRoute
   ShopIndexRoute: typeof ShopIndexRoute
@@ -137,6 +208,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/zen': {
+      id: '/zen'
+      path: '/zen'
+      fullPath: '/zen'
+      preLoaderRoute: typeof ZenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/shop/': {
       id: '/shop/'
       path: '/shop'
@@ -158,6 +236,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShopCheckoutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/zen/': {
+      id: '/zen/'
+      path: '/'
+      fullPath: '/zen/'
+      preLoaderRoute: typeof ZenIndexRouteImport
+      parentRoute: typeof ZenRoute
+    }
     '/shop/category/$slug': {
       id: '/shop/category/$slug'
       path: '/shop/category/$slug'
@@ -172,12 +257,59 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShopProductSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/zen/learn/': {
+      id: '/zen/learn/'
+      path: '/learn'
+      fullPath: '/zen/learn/'
+      preLoaderRoute: typeof ZenLearnIndexRouteImport
+      parentRoute: typeof ZenRoute
+    }
+    '/zen/learn/$slug': {
+      id: '/zen/learn/$slug'
+      path: '/learn/$slug'
+      fullPath: '/zen/learn/$slug'
+      preLoaderRoute: typeof ZenLearnSlugRouteImport
+      parentRoute: typeof ZenRoute
+    }
+    '/zen/stories/': {
+      id: '/zen/stories/'
+      path: '/stories'
+      fullPath: '/zen/stories/'
+      preLoaderRoute: typeof ZenStoriesIndexRouteImport
+      parentRoute: typeof ZenRoute
+    }
+    '/zen/stories/$slug': {
+      id: '/zen/stories/$slug'
+      path: '/stories/$slug'
+      fullPath: '/zen/stories/$slug'
+      preLoaderRoute: typeof ZenStoriesSlugRouteImport
+      parentRoute: typeof ZenRoute
+    }
   }
 }
+
+interface ZenRouteChildren {
+  ZenIndexRoute: typeof ZenIndexRoute
+  ZenLearnSlugRoute: typeof ZenLearnSlugRoute
+  ZenStoriesSlugRoute: typeof ZenStoriesSlugRoute
+  ZenLearnIndexRoute: typeof ZenLearnIndexRoute
+  ZenStoriesIndexRoute: typeof ZenStoriesIndexRoute
+}
+
+const ZenRouteChildren: ZenRouteChildren = {
+  ZenIndexRoute: ZenIndexRoute,
+  ZenLearnSlugRoute: ZenLearnSlugRoute,
+  ZenStoriesSlugRoute: ZenStoriesSlugRoute,
+  ZenLearnIndexRoute: ZenLearnIndexRoute,
+  ZenStoriesIndexRoute: ZenStoriesIndexRoute,
+}
+
+const ZenRouteWithChildren = ZenRoute._addFileChildren(ZenRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  ZenRoute: ZenRouteWithChildren,
   ShopCartRoute: ShopCartRoute,
   ShopCheckoutRoute: ShopCheckoutRoute,
   ShopIndexRoute: ShopIndexRoute,
