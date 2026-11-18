@@ -40,7 +40,8 @@ function ZenHome() {
   const { data: articles } = useSuspenseQuery(q.articles());
   const { data: events } = useSuspenseQuery(q.events());
   const { data: prompts } = useSuspenseQuery(q.prompts());
-  const prompt = prompts[0];
+  // Mock data always has prompts; the API contract guarantees at least one.
+  const prompt = prompts[0]!;
 
   return (
     <div className="container-maz space-y-20 py-8 md:py-12">

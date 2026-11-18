@@ -43,8 +43,8 @@ function HomePage() {
   const { data: products } = useSuspenseQuery(q.products());
   const { data: stories } = useSuspenseQuery(q.stories());
   const { data: events } = useSuspenseQuery(q.events());
-  const featuredProduct = products.find((p) => p.featured)!;
-  const nextEvent = events.find((e) => e.host === "maz")!;
+  const featuredProduct = products.find((p) => p.featured);
+  const nextEvent = events.find((e) => e.host === "maz");
   const story = stories[0];
 
   return (
@@ -124,11 +124,13 @@ function HomePage() {
       <section className="container-maz py-20 md:py-28">
         <SectionHeading eyebrow="This week at MAZ" title="A little taste of what's inside" description="One story, one gathering, one piece. There's more when you're ready." />
         <div className="mt-12 grid gap-6 lg:grid-cols-3">
-          <StoryCard story={story} />
-          <EventCard event={nextEvent} />
-          <div className="rounded-3xl bg-card p-4 shadow-soft">
-            <ProductCard product={featuredProduct} />
-          </div>
+          {story && <StoryCard story={story} />}
+          {nextEvent && <EventCard event={nextEvent} />}
+          {featuredProduct && (
+            <div className="rounded-3xl bg-card p-4 shadow-soft">
+              <ProductCard product={featuredProduct} />
+            </div>
+          )}
         </div>
       </section>
 

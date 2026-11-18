@@ -13,7 +13,7 @@ type CartContextValue = {
   subtotal: Price;
   isOpen: boolean;
   setOpen: (open: boolean) => void;
-  add: (product: Product, opts?: { size?: string; colour?: string; quantity?: number }) => void;
+  add: (product: Product, opts?: { size?: string | undefined; colour?: string | undefined; quantity?: number }) => void;
   updateQuantity: (key: string, quantity: number) => void;
   clear: () => void;
 };

@@ -8,7 +8,7 @@ export const siteConfig = {
   currency: "KES",
   locale: "en-KE",
   /** Base URL for the future NestJS REST API. Set VITE_API_URL to enable real requests. */
-  apiBaseUrl: (import.meta.env.VITE_API_URL as string | undefined) ?? "",
+  apiBaseUrl: (import.meta.env["VITE_API_URL"] as string | undefined) ?? "",
 };
 
 export const mainNav = [

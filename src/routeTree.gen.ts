@@ -11,13 +11,27 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as MyMazRouteImport } from './routes/my-maz'
+import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as SignupRouteImport } from './routes/signup'
 import { Route as ZenRouteImport } from './routes/zen'
 import { Route as ShopIndexRouteImport } from './routes/shop.index'
 import { Route as ShopCartRouteImport } from './routes/shop.cart'
 import { Route as ShopCheckoutRouteImport } from './routes/shop.checkout'
 import { Route as ZenIndexRouteImport } from './routes/zen.index'
+import { Route as ZenConfessionsRouteImport } from './routes/zen.confessions'
+import { Route as ZenConnectRouteImport } from './routes/zen.connect'
+import { Route as ZenGrowRouteImport } from './routes/zen.grow'
+import { Route as ZenReflectRouteImport } from './routes/zen.reflect'
 import { Route as ShopCategorySlugRouteImport } from './routes/shop.category.$slug'
 import { Route as ShopProductSlugRouteImport } from './routes/shop.product.$slug'
+import { Route as ZenEventsIndexRouteImport } from './routes/zen.events.index'
+import { Route as ZenEventsIdRouteImport } from './routes/zen.events.$id'
+import { Route as ZenHelpIndexRouteImport } from './routes/zen.help.index'
+import { Route as ZenHelpIdRouteImport } from './routes/zen.help.$id'
 import { Route as ZenLearnIndexRouteImport } from './routes/zen.learn.index'
 import { Route as ZenLearnSlugRouteImport } from './routes/zen.learn.$slug'
 import { Route as ZenStoriesIndexRouteImport } from './routes/zen.stories.index'
@@ -31,6 +45,36 @@ const IndexRoute = IndexRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
+  id: '/forgot-password',
+  path: '/forgot-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MyMazRoute = MyMazRouteImport.update({
+  id: '/my-maz',
+  path: '/my-maz',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SignupRoute = SignupRouteImport.update({
+  id: '/signup',
+  path: '/signup',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ZenRoute = ZenRouteImport.update({
@@ -58,6 +102,26 @@ const ZenIndexRoute = ZenIndexRouteImport.update({
   path: '/',
   getParentRoute: () => ZenRoute,
 } as any)
+const ZenConfessionsRoute = ZenConfessionsRouteImport.update({
+  id: '/confessions',
+  path: '/confessions',
+  getParentRoute: () => ZenRoute,
+} as any)
+const ZenConnectRoute = ZenConnectRouteImport.update({
+  id: '/connect',
+  path: '/connect',
+  getParentRoute: () => ZenRoute,
+} as any)
+const ZenGrowRoute = ZenGrowRouteImport.update({
+  id: '/grow',
+  path: '/grow',
+  getParentRoute: () => ZenRoute,
+} as any)
+const ZenReflectRoute = ZenReflectRouteImport.update({
+  id: '/reflect',
+  path: '/reflect',
+  getParentRoute: () => ZenRoute,
+} as any)
 const ShopCategorySlugRoute = ShopCategorySlugRouteImport.update({
   id: '/shop/category/$slug',
   path: '/shop/category/$slug',
@@ -67,6 +131,26 @@ const ShopProductSlugRoute = ShopProductSlugRouteImport.update({
   id: '/shop/product/$slug',
   path: '/shop/product/$slug',
   getParentRoute: () => rootRouteImport,
+} as any)
+const ZenEventsIndexRoute = ZenEventsIndexRouteImport.update({
+  id: '/events/',
+  path: '/events/',
+  getParentRoute: () => ZenRoute,
+} as any)
+const ZenEventsIdRoute = ZenEventsIdRouteImport.update({
+  id: '/events/$id',
+  path: '/events/$id',
+  getParentRoute: () => ZenRoute,
+} as any)
+const ZenHelpIndexRoute = ZenHelpIndexRouteImport.update({
+  id: '/help/',
+  path: '/help/',
+  getParentRoute: () => ZenRoute,
+} as any)
+const ZenHelpIdRoute = ZenHelpIdRouteImport.update({
+  id: '/help/$id',
+  path: '/help/$id',
+  getParentRoute: () => ZenRoute,
 } as any)
 const ZenLearnIndexRoute = ZenLearnIndexRouteImport.update({
   id: '/learn/',
@@ -92,29 +176,57 @@ const ZenStoriesSlugRoute = ZenStoriesSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/login': typeof LoginRoute
+  '/my-maz': typeof MyMazRoute
+  '/profile': typeof ProfileRoute
+  '/settings': typeof SettingsRoute
+  '/signup': typeof SignupRoute
   '/zen': typeof ZenRouteWithChildren
   '/shop/cart': typeof ShopCartRoute
   '/shop/checkout': typeof ShopCheckoutRoute
+  '/zen/confessions': typeof ZenConfessionsRoute
+  '/zen/connect': typeof ZenConnectRoute
+  '/zen/grow': typeof ZenGrowRoute
+  '/zen/reflect': typeof ZenReflectRoute
   '/shop/': typeof ShopIndexRoute
   '/zen/': typeof ZenIndexRoute
   '/shop/category/$slug': typeof ShopCategorySlugRoute
   '/shop/product/$slug': typeof ShopProductSlugRoute
+  '/zen/events/$id': typeof ZenEventsIdRoute
+  '/zen/help/$id': typeof ZenHelpIdRoute
   '/zen/learn/$slug': typeof ZenLearnSlugRoute
   '/zen/stories/$slug': typeof ZenStoriesSlugRoute
+  '/zen/events/': typeof ZenEventsIndexRoute
+  '/zen/help/': typeof ZenHelpIndexRoute
   '/zen/learn/': typeof ZenLearnIndexRoute
   '/zen/stories/': typeof ZenStoriesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/login': typeof LoginRoute
+  '/my-maz': typeof MyMazRoute
+  '/profile': typeof ProfileRoute
+  '/settings': typeof SettingsRoute
+  '/signup': typeof SignupRoute
   '/shop/cart': typeof ShopCartRoute
   '/shop/checkout': typeof ShopCheckoutRoute
+  '/zen/confessions': typeof ZenConfessionsRoute
+  '/zen/connect': typeof ZenConnectRoute
+  '/zen/grow': typeof ZenGrowRoute
+  '/zen/reflect': typeof ZenReflectRoute
   '/shop': typeof ShopIndexRoute
   '/zen': typeof ZenIndexRoute
   '/shop/category/$slug': typeof ShopCategorySlugRoute
   '/shop/product/$slug': typeof ShopProductSlugRoute
+  '/zen/events/$id': typeof ZenEventsIdRoute
+  '/zen/help/$id': typeof ZenHelpIdRoute
   '/zen/learn/$slug': typeof ZenLearnSlugRoute
   '/zen/stories/$slug': typeof ZenStoriesSlugRoute
+  '/zen/events': typeof ZenEventsIndexRoute
+  '/zen/help': typeof ZenHelpIndexRoute
   '/zen/learn': typeof ZenLearnIndexRoute
   '/zen/stories': typeof ZenStoriesIndexRoute
 }
@@ -122,15 +234,29 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/login': typeof LoginRoute
+  '/my-maz': typeof MyMazRoute
+  '/profile': typeof ProfileRoute
+  '/settings': typeof SettingsRoute
+  '/signup': typeof SignupRoute
   '/zen': typeof ZenRouteWithChildren
   '/shop/cart': typeof ShopCartRoute
   '/shop/checkout': typeof ShopCheckoutRoute
+  '/zen/confessions': typeof ZenConfessionsRoute
+  '/zen/connect': typeof ZenConnectRoute
+  '/zen/grow': typeof ZenGrowRoute
+  '/zen/reflect': typeof ZenReflectRoute
   '/shop/': typeof ShopIndexRoute
   '/zen/': typeof ZenIndexRoute
   '/shop/category/$slug': typeof ShopCategorySlugRoute
   '/shop/product/$slug': typeof ShopProductSlugRoute
+  '/zen/events/$id': typeof ZenEventsIdRoute
+  '/zen/help/$id': typeof ZenHelpIdRoute
   '/zen/learn/$slug': typeof ZenLearnSlugRoute
   '/zen/stories/$slug': typeof ZenStoriesSlugRoute
+  '/zen/events/': typeof ZenEventsIndexRoute
+  '/zen/help/': typeof ZenHelpIndexRoute
   '/zen/learn/': typeof ZenLearnIndexRoute
   '/zen/stories/': typeof ZenStoriesIndexRoute
 }
@@ -139,44 +265,86 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/forgot-password'
+    | '/login'
+    | '/my-maz'
+    | '/profile'
+    | '/settings'
+    | '/signup'
     | '/zen'
     | '/shop/cart'
     | '/shop/checkout'
+    | '/zen/confessions'
+    | '/zen/connect'
+    | '/zen/grow'
+    | '/zen/reflect'
     | '/shop/'
     | '/zen/'
     | '/shop/category/$slug'
     | '/shop/product/$slug'
+    | '/zen/events/$id'
+    | '/zen/help/$id'
     | '/zen/learn/$slug'
     | '/zen/stories/$slug'
+    | '/zen/events/'
+    | '/zen/help/'
     | '/zen/learn/'
     | '/zen/stories/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
+    | '/forgot-password'
+    | '/login'
+    | '/my-maz'
+    | '/profile'
+    | '/settings'
+    | '/signup'
     | '/shop/cart'
     | '/shop/checkout'
+    | '/zen/confessions'
+    | '/zen/connect'
+    | '/zen/grow'
+    | '/zen/reflect'
     | '/shop'
     | '/zen'
     | '/shop/category/$slug'
     | '/shop/product/$slug'
+    | '/zen/events/$id'
+    | '/zen/help/$id'
     | '/zen/learn/$slug'
     | '/zen/stories/$slug'
+    | '/zen/events'
+    | '/zen/help'
     | '/zen/learn'
     | '/zen/stories'
   id:
     | '__root__'
     | '/'
     | '/about'
+    | '/forgot-password'
+    | '/login'
+    | '/my-maz'
+    | '/profile'
+    | '/settings'
+    | '/signup'
     | '/zen'
     | '/shop/cart'
     | '/shop/checkout'
+    | '/zen/confessions'
+    | '/zen/connect'
+    | '/zen/grow'
+    | '/zen/reflect'
     | '/shop/'
     | '/zen/'
     | '/shop/category/$slug'
     | '/shop/product/$slug'
+    | '/zen/events/$id'
+    | '/zen/help/$id'
     | '/zen/learn/$slug'
     | '/zen/stories/$slug'
+    | '/zen/events/'
+    | '/zen/help/'
     | '/zen/learn/'
     | '/zen/stories/'
   fileRoutesById: FileRoutesById
@@ -184,6 +352,12 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  ForgotPasswordRoute: typeof ForgotPasswordRoute
+  LoginRoute: typeof LoginRoute
+  MyMazRoute: typeof MyMazRoute
+  ProfileRoute: typeof ProfileRoute
+  SettingsRoute: typeof SettingsRoute
+  SignupRoute: typeof SignupRoute
   ZenRoute: typeof ZenRouteWithChildren
   ShopCartRoute: typeof ShopCartRoute
   ShopCheckoutRoute: typeof ShopCheckoutRoute
@@ -206,6 +380,48 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/forgot-password': {
+      id: '/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/forgot-password'
+      preLoaderRoute: typeof ForgotPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/my-maz': {
+      id: '/my-maz'
+      path: '/my-maz'
+      fullPath: '/my-maz'
+      preLoaderRoute: typeof MyMazRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/signup': {
+      id: '/signup'
+      path: '/signup'
+      fullPath: '/signup'
+      preLoaderRoute: typeof SignupRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/zen': {
@@ -243,6 +459,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ZenIndexRouteImport
       parentRoute: typeof ZenRoute
     }
+    '/zen/confessions': {
+      id: '/zen/confessions'
+      path: '/confessions'
+      fullPath: '/zen/confessions'
+      preLoaderRoute: typeof ZenConfessionsRouteImport
+      parentRoute: typeof ZenRoute
+    }
+    '/zen/connect': {
+      id: '/zen/connect'
+      path: '/connect'
+      fullPath: '/zen/connect'
+      preLoaderRoute: typeof ZenConnectRouteImport
+      parentRoute: typeof ZenRoute
+    }
+    '/zen/grow': {
+      id: '/zen/grow'
+      path: '/grow'
+      fullPath: '/zen/grow'
+      preLoaderRoute: typeof ZenGrowRouteImport
+      parentRoute: typeof ZenRoute
+    }
+    '/zen/reflect': {
+      id: '/zen/reflect'
+      path: '/reflect'
+      fullPath: '/zen/reflect'
+      preLoaderRoute: typeof ZenReflectRouteImport
+      parentRoute: typeof ZenRoute
+    }
     '/shop/category/$slug': {
       id: '/shop/category/$slug'
       path: '/shop/category/$slug'
@@ -256,6 +500,34 @@ declare module '@tanstack/react-router' {
       fullPath: '/shop/product/$slug'
       preLoaderRoute: typeof ShopProductSlugRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/zen/events/': {
+      id: '/zen/events/'
+      path: '/events'
+      fullPath: '/zen/events/'
+      preLoaderRoute: typeof ZenEventsIndexRouteImport
+      parentRoute: typeof ZenRoute
+    }
+    '/zen/events/$id': {
+      id: '/zen/events/$id'
+      path: '/events/$id'
+      fullPath: '/zen/events/$id'
+      preLoaderRoute: typeof ZenEventsIdRouteImport
+      parentRoute: typeof ZenRoute
+    }
+    '/zen/help/': {
+      id: '/zen/help/'
+      path: '/help'
+      fullPath: '/zen/help/'
+      preLoaderRoute: typeof ZenHelpIndexRouteImport
+      parentRoute: typeof ZenRoute
+    }
+    '/zen/help/$id': {
+      id: '/zen/help/$id'
+      path: '/help/$id'
+      fullPath: '/zen/help/$id'
+      preLoaderRoute: typeof ZenHelpIdRouteImport
+      parentRoute: typeof ZenRoute
     }
     '/zen/learn/': {
       id: '/zen/learn/'
@@ -289,17 +561,33 @@ declare module '@tanstack/react-router' {
 }
 
 interface ZenRouteChildren {
+  ZenConfessionsRoute: typeof ZenConfessionsRoute
+  ZenConnectRoute: typeof ZenConnectRoute
+  ZenGrowRoute: typeof ZenGrowRoute
+  ZenReflectRoute: typeof ZenReflectRoute
   ZenIndexRoute: typeof ZenIndexRoute
+  ZenEventsIdRoute: typeof ZenEventsIdRoute
+  ZenHelpIdRoute: typeof ZenHelpIdRoute
   ZenLearnSlugRoute: typeof ZenLearnSlugRoute
   ZenStoriesSlugRoute: typeof ZenStoriesSlugRoute
+  ZenEventsIndexRoute: typeof ZenEventsIndexRoute
+  ZenHelpIndexRoute: typeof ZenHelpIndexRoute
   ZenLearnIndexRoute: typeof ZenLearnIndexRoute
   ZenStoriesIndexRoute: typeof ZenStoriesIndexRoute
 }
 
 const ZenRouteChildren: ZenRouteChildren = {
+  ZenConfessionsRoute: ZenConfessionsRoute,
+  ZenConnectRoute: ZenConnectRoute,
+  ZenGrowRoute: ZenGrowRoute,
+  ZenReflectRoute: ZenReflectRoute,
   ZenIndexRoute: ZenIndexRoute,
+  ZenEventsIdRoute: ZenEventsIdRoute,
+  ZenHelpIdRoute: ZenHelpIdRoute,
   ZenLearnSlugRoute: ZenLearnSlugRoute,
   ZenStoriesSlugRoute: ZenStoriesSlugRoute,
+  ZenEventsIndexRoute: ZenEventsIndexRoute,
+  ZenHelpIndexRoute: ZenHelpIndexRoute,
   ZenLearnIndexRoute: ZenLearnIndexRoute,
   ZenStoriesIndexRoute: ZenStoriesIndexRoute,
 }
@@ -309,6 +597,12 @@ const ZenRouteWithChildren = ZenRoute._addFileChildren(ZenRouteChildren)
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  ForgotPasswordRoute: ForgotPasswordRoute,
+  LoginRoute: LoginRoute,
+  MyMazRoute: MyMazRoute,
+  ProfileRoute: ProfileRoute,
+  SettingsRoute: SettingsRoute,
+  SignupRoute: SignupRoute,
   ZenRoute: ZenRouteWithChildren,
   ShopCartRoute: ShopCartRoute,
   ShopCheckoutRoute: ShopCheckoutRoute,

@@ -5,11 +5,11 @@ import { cn } from "@/lib/utils";
 import type { ImageAsset, Tone } from "@/types";
 
 type Props = {
-  eyebrow?: string;
+  eyebrow?: string | undefined;
   title: ReactNode;
   description?: ReactNode;
-  tone?: Tone;
-  image?: ImageAsset;
+  tone?: Tone | undefined;
+  image?: ImageAsset | undefined;
   children?: ReactNode;
 };
 

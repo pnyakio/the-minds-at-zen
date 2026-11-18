@@ -15,7 +15,7 @@ export function lineKey(item: Pick<CartItem, "productId" | "size" | "colour">) {
 export function addToCart(
   items: CartItem[],
   product: Product,
-  opts: { size?: string; colour?: string; quantity?: number } = {},
+  opts: { size?: string | undefined; colour?: string | undefined; quantity?: number } = {},
 ): CartItem[] {
   if (product.status !== "available") throw new ProductUnavailableError(product.name);
   const quantity = Math.max(1, opts.quantity ?? 1);

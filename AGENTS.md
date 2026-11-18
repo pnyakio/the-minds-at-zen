@@ -28,3 +28,15 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules (MAZ)
+
+- Frontend-only prototype; the backend will be a separate NestJS REST API. Do not add Lovable Cloud/Supabase or another backend — the owner builds it separately.
+- UI reads data only through `src/services/api/*` (via `withMock`) and `src/services/queries.ts`; mock data lives in `src/mocks/`. Keeps a one-line switch to the real API.
+- All images are registered in `src/assets/images/index.ts` and referenced by key — so placeholders can be swapped in one place.
+- Domain types live in `src/types/index.ts` and should mirror backend DTOs.
+- Cart rules are pure functions in `src/lib/cart/cart-logic.ts` (tested); React state wraps them.
+- Colours only via design tokens in `src/styles.css`; content "tones" map to classes in `src/lib/tone.ts`.
+- 3D is CSS-only (`components/brand`), gated by `usePointerTilt` for reduced motion/touch — avoids heavy WebGL deps.
+- Pages load data with route `loader` + `ensureQueryData`, components with `useSuspenseQuery`.
+- Architecture and API contract are documented in `docs/`; update them when structure changes.

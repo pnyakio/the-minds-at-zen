@@ -85,7 +85,7 @@ function ProductPage() {
               </button>
             ))}
           </div>
-          <TiltImage image={p.images[active]} className={cn("flex-1", comingSoon && "saturate-50")} priority />
+          <TiltImage image={p.images[active] ?? p.images[0]} className={cn("flex-1", comingSoon && "saturate-50")} priority />
         </div>
 
         {/* Details */}

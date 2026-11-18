@@ -40,7 +40,8 @@ export type Product = {
   description: string;
   details: string[];
   price: Price;
-  images: ImageAsset[];
+  /** At least one image is required; the first is the primary photo. */
+  images: [ImageAsset, ...ImageAsset[]];
   sizes: string[];
   colours: ProductColour[];
   status: "available" | "coming-soon";
@@ -53,8 +54,8 @@ export type CartItem = {
   name: string;
   image: ImageAsset;
   price: Price;
-  size?: string;
-  colour?: string;
+  size?: string | undefined;
+  colour?: string | undefined;
   quantity: number;
 };
 
