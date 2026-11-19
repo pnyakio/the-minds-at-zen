@@ -49,7 +49,7 @@ export function ProductCard({ product }: { product: Product }) {
           )}
         </div>
         <p className="line-clamp-2 text-sm text-muted-foreground">{product.shortDescription}</p>
-        <div className="flex items-center justify-between pt-1">
+        <div className="flex flex-col items-start gap-1.5 pt-1 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
           {comingSoon ? <span className="text-sm font-semibold text-muted-foreground">Not yet available</span> : <PriceTag price={product.price} className="text-sm" />}
           <span className="text-sm font-semibold underline decoration-honey decoration-2 underline-offset-4">View details</span>
         </div>
