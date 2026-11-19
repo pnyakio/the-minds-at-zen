@@ -30,12 +30,12 @@ import { Route as ShopCategorySlugRouteImport } from './routes/shop.category.$sl
 import { Route as ShopProductSlugRouteImport } from './routes/shop.product.$slug'
 import { Route as ZenEventsIndexRouteImport } from './routes/zen.events.index'
 import { Route as ZenEventsIdRouteImport } from './routes/zen.events.$id'
+import { Route as ZenHealingOutLoudIndexRouteImport } from './routes/zen.healing-out-loud.index'
+import { Route as ZenHealingOutLoudSlugRouteImport } from './routes/zen.healing-out-loud.$slug'
 import { Route as ZenHelpIndexRouteImport } from './routes/zen.help.index'
 import { Route as ZenHelpIdRouteImport } from './routes/zen.help.$id'
 import { Route as ZenLearnIndexRouteImport } from './routes/zen.learn.index'
 import { Route as ZenLearnSlugRouteImport } from './routes/zen.learn.$slug'
-import { Route as ZenStoriesIndexRouteImport } from './routes/zen.stories.index'
-import { Route as ZenStoriesSlugRouteImport } from './routes/zen.stories.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -142,6 +142,16 @@ const ZenEventsIdRoute = ZenEventsIdRouteImport.update({
   path: '/events/$id',
   getParentRoute: () => ZenRoute,
 } as any)
+const ZenHealingOutLoudIndexRoute = ZenHealingOutLoudIndexRouteImport.update({
+  id: '/healing-out-loud/',
+  path: '/healing-out-loud/',
+  getParentRoute: () => ZenRoute,
+} as any)
+const ZenHealingOutLoudSlugRoute = ZenHealingOutLoudSlugRouteImport.update({
+  id: '/healing-out-loud/$slug',
+  path: '/healing-out-loud/$slug',
+  getParentRoute: () => ZenRoute,
+} as any)
 const ZenHelpIndexRoute = ZenHelpIndexRouteImport.update({
   id: '/help/',
   path: '/help/',
@@ -160,16 +170,6 @@ const ZenLearnIndexRoute = ZenLearnIndexRouteImport.update({
 const ZenLearnSlugRoute = ZenLearnSlugRouteImport.update({
   id: '/learn/$slug',
   path: '/learn/$slug',
-  getParentRoute: () => ZenRoute,
-} as any)
-const ZenStoriesIndexRoute = ZenStoriesIndexRouteImport.update({
-  id: '/stories/',
-  path: '/stories/',
-  getParentRoute: () => ZenRoute,
-} as any)
-const ZenStoriesSlugRoute = ZenStoriesSlugRouteImport.update({
-  id: '/stories/$slug',
-  path: '/stories/$slug',
   getParentRoute: () => ZenRoute,
 } as any)
 
@@ -194,13 +194,13 @@ export interface FileRoutesByFullPath {
   '/shop/category/$slug': typeof ShopCategorySlugRoute
   '/shop/product/$slug': typeof ShopProductSlugRoute
   '/zen/events/$id': typeof ZenEventsIdRoute
+  '/zen/healing-out-loud/$slug': typeof ZenHealingOutLoudSlugRoute
   '/zen/help/$id': typeof ZenHelpIdRoute
   '/zen/learn/$slug': typeof ZenLearnSlugRoute
-  '/zen/stories/$slug': typeof ZenStoriesSlugRoute
   '/zen/events/': typeof ZenEventsIndexRoute
+  '/zen/healing-out-loud/': typeof ZenHealingOutLoudIndexRoute
   '/zen/help/': typeof ZenHelpIndexRoute
   '/zen/learn/': typeof ZenLearnIndexRoute
-  '/zen/stories/': typeof ZenStoriesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -222,13 +222,13 @@ export interface FileRoutesByTo {
   '/shop/category/$slug': typeof ShopCategorySlugRoute
   '/shop/product/$slug': typeof ShopProductSlugRoute
   '/zen/events/$id': typeof ZenEventsIdRoute
+  '/zen/healing-out-loud/$slug': typeof ZenHealingOutLoudSlugRoute
   '/zen/help/$id': typeof ZenHelpIdRoute
   '/zen/learn/$slug': typeof ZenLearnSlugRoute
-  '/zen/stories/$slug': typeof ZenStoriesSlugRoute
   '/zen/events': typeof ZenEventsIndexRoute
+  '/zen/healing-out-loud': typeof ZenHealingOutLoudIndexRoute
   '/zen/help': typeof ZenHelpIndexRoute
   '/zen/learn': typeof ZenLearnIndexRoute
-  '/zen/stories': typeof ZenStoriesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -252,13 +252,13 @@ export interface FileRoutesById {
   '/shop/category/$slug': typeof ShopCategorySlugRoute
   '/shop/product/$slug': typeof ShopProductSlugRoute
   '/zen/events/$id': typeof ZenEventsIdRoute
+  '/zen/healing-out-loud/$slug': typeof ZenHealingOutLoudSlugRoute
   '/zen/help/$id': typeof ZenHelpIdRoute
   '/zen/learn/$slug': typeof ZenLearnSlugRoute
-  '/zen/stories/$slug': typeof ZenStoriesSlugRoute
   '/zen/events/': typeof ZenEventsIndexRoute
+  '/zen/healing-out-loud/': typeof ZenHealingOutLoudIndexRoute
   '/zen/help/': typeof ZenHelpIndexRoute
   '/zen/learn/': typeof ZenLearnIndexRoute
-  '/zen/stories/': typeof ZenStoriesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -283,13 +283,13 @@ export interface FileRouteTypes {
     | '/shop/category/$slug'
     | '/shop/product/$slug'
     | '/zen/events/$id'
+    | '/zen/healing-out-loud/$slug'
     | '/zen/help/$id'
     | '/zen/learn/$slug'
-    | '/zen/stories/$slug'
     | '/zen/events/'
+    | '/zen/healing-out-loud/'
     | '/zen/help/'
     | '/zen/learn/'
-    | '/zen/stories/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -311,13 +311,13 @@ export interface FileRouteTypes {
     | '/shop/category/$slug'
     | '/shop/product/$slug'
     | '/zen/events/$id'
+    | '/zen/healing-out-loud/$slug'
     | '/zen/help/$id'
     | '/zen/learn/$slug'
-    | '/zen/stories/$slug'
     | '/zen/events'
+    | '/zen/healing-out-loud'
     | '/zen/help'
     | '/zen/learn'
-    | '/zen/stories'
   id:
     | '__root__'
     | '/'
@@ -340,13 +340,13 @@ export interface FileRouteTypes {
     | '/shop/category/$slug'
     | '/shop/product/$slug'
     | '/zen/events/$id'
+    | '/zen/healing-out-loud/$slug'
     | '/zen/help/$id'
     | '/zen/learn/$slug'
-    | '/zen/stories/$slug'
     | '/zen/events/'
+    | '/zen/healing-out-loud/'
     | '/zen/help/'
     | '/zen/learn/'
-    | '/zen/stories/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -515,6 +515,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ZenEventsIdRouteImport
       parentRoute: typeof ZenRoute
     }
+    '/zen/healing-out-loud/': {
+      id: '/zen/healing-out-loud/'
+      path: '/healing-out-loud'
+      fullPath: '/zen/healing-out-loud/'
+      preLoaderRoute: typeof ZenHealingOutLoudIndexRouteImport
+      parentRoute: typeof ZenRoute
+    }
+    '/zen/healing-out-loud/$slug': {
+      id: '/zen/healing-out-loud/$slug'
+      path: '/healing-out-loud/$slug'
+      fullPath: '/zen/healing-out-loud/$slug'
+      preLoaderRoute: typeof ZenHealingOutLoudSlugRouteImport
+      parentRoute: typeof ZenRoute
+    }
     '/zen/help/': {
       id: '/zen/help/'
       path: '/help'
@@ -543,20 +557,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ZenLearnSlugRouteImport
       parentRoute: typeof ZenRoute
     }
-    '/zen/stories/': {
-      id: '/zen/stories/'
-      path: '/stories'
-      fullPath: '/zen/stories/'
-      preLoaderRoute: typeof ZenStoriesIndexRouteImport
-      parentRoute: typeof ZenRoute
-    }
-    '/zen/stories/$slug': {
-      id: '/zen/stories/$slug'
-      path: '/stories/$slug'
-      fullPath: '/zen/stories/$slug'
-      preLoaderRoute: typeof ZenStoriesSlugRouteImport
-      parentRoute: typeof ZenRoute
-    }
   }
 }
 
@@ -567,13 +567,13 @@ interface ZenRouteChildren {
   ZenReflectRoute: typeof ZenReflectRoute
   ZenIndexRoute: typeof ZenIndexRoute
   ZenEventsIdRoute: typeof ZenEventsIdRoute
+  ZenHealingOutLoudSlugRoute: typeof ZenHealingOutLoudSlugRoute
   ZenHelpIdRoute: typeof ZenHelpIdRoute
   ZenLearnSlugRoute: typeof ZenLearnSlugRoute
-  ZenStoriesSlugRoute: typeof ZenStoriesSlugRoute
   ZenEventsIndexRoute: typeof ZenEventsIndexRoute
+  ZenHealingOutLoudIndexRoute: typeof ZenHealingOutLoudIndexRoute
   ZenHelpIndexRoute: typeof ZenHelpIndexRoute
   ZenLearnIndexRoute: typeof ZenLearnIndexRoute
-  ZenStoriesIndexRoute: typeof ZenStoriesIndexRoute
 }
 
 const ZenRouteChildren: ZenRouteChildren = {
@@ -583,13 +583,13 @@ const ZenRouteChildren: ZenRouteChildren = {
   ZenReflectRoute: ZenReflectRoute,
   ZenIndexRoute: ZenIndexRoute,
   ZenEventsIdRoute: ZenEventsIdRoute,
+  ZenHealingOutLoudSlugRoute: ZenHealingOutLoudSlugRoute,
   ZenHelpIdRoute: ZenHelpIdRoute,
   ZenLearnSlugRoute: ZenLearnSlugRoute,
-  ZenStoriesSlugRoute: ZenStoriesSlugRoute,
   ZenEventsIndexRoute: ZenEventsIndexRoute,
+  ZenHealingOutLoudIndexRoute: ZenHealingOutLoudIndexRoute,
   ZenHelpIndexRoute: ZenHelpIndexRoute,
   ZenLearnIndexRoute: ZenLearnIndexRoute,
-  ZenStoriesIndexRoute: ZenStoriesIndexRoute,
 }
 
 const ZenRouteWithChildren = ZenRoute._addFileChildren(ZenRouteChildren)

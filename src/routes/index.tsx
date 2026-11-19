@@ -52,15 +52,13 @@ function HomePage() {
       {/* HERO */}
       <section className="relative overflow-hidden">
         <div aria-hidden className="absolute inset-0 bg-gradient-hero" />
-        <div className="container-maz relative grid items-center gap-10 pb-16 pt-10 md:pt-16 lg:grid-cols-[1.05fr_1fr] lg:pb-24">
+        <div className="container-maz relative grid items-center gap-10 pb-16 pt-10 md:pt-16 lg:grid-cols-[1.15fr_1fr] lg:pb-24">
           <div className="space-y-8 animate-rise">
             <p className="eyebrow text-olive">Minds at Zen</p>
-            <h1 className="font-display text-[clamp(3rem,8vw,6.5rem)] font-medium leading-[0.92]">
-              A space to <em className="text-honey">learn.</em>
-              <br />
-              A space to <em className="text-olive">reflect.</em>
-              <br />
-              A space to <em className="text-clay">grow.</em>
+            <h1 className="font-display text-[clamp(2.75rem,6vw,4.75rem)] font-medium leading-[0.95]">
+              <span className="block lg:whitespace-nowrap">A space to <em className="text-honey">learn.</em></span>
+              <span className="block lg:whitespace-nowrap">A space to <em className="text-olive">reflect.</em></span>
+              <span className="block lg:whitespace-nowrap">A space to <em className="text-clay">grow.</em></span>
             </h1>
             <p className="max-w-lg text-lg text-muted-foreground">
               MAZ is one warm, connected world with two doors — <strong className="text-foreground">Zen Space</strong> for wellness, learning and community, and <strong className="text-foreground">MAZ Shop</strong> for pieces that carry the same calm.

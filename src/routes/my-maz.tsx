@@ -64,7 +64,7 @@ function MyMazPage() {
         <Panel icon={Bookmark} title="Saved reading" tone="bg-tint-olive text-tint-olive-foreground" className="lg:col-span-2">
           <ul className="grid gap-3 sm:grid-cols-2">
             {[...savedArticles.map((a) => ({ k: a.id, to: "/zen/learn/$slug" as const, slug: a.slug, title: a.title, img: a.image, tag: "Article" })),
-              ...savedStories.map((s) => ({ k: s.id, to: "/zen/stories/$slug" as const, slug: s.slug, title: s.title, img: s.image, tag: "Story" }))].map((i) => (
+              ...savedStories.map((s) => ({ k: s.id, to: "/zen/healing-out-loud/$slug" as const, slug: s.slug, title: s.title, img: s.image, tag: "Story" }))].map((i) => (
               <li key={i.k}>
                 <Link to={i.to} params={{ slug: i.slug }} className="flex items-center gap-3 rounded-2xl bg-background/50 p-2 hover:bg-background/80">
                   {i.img && <img src={i.img.src} alt="" className="h-14 w-14 rounded-xl object-cover" />}

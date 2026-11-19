@@ -35,7 +35,7 @@ function ProfilePage() {
   return (
     <div className="container-maz max-w-3xl space-y-8 py-8 md:py-12">
       <div className="flex items-center gap-5">
-        <div className="grid h-20 w-20 place-items-center rounded-full bg-gradient-ember font-display text-3xl text-honey-foreground">{me.nickname[0].toUpperCase()}</div>
+        <div className="grid h-20 w-20 place-items-center rounded-full bg-gradient-ember font-display text-3xl text-honey-foreground">{me.nickname.charAt(0).toUpperCase()}</div>
         <div>
           <h1 className="font-display text-4xl">@{me.nickname}</h1>
           <p className="text-sm text-muted-foreground">Member since {formatDate(me.joinedAt, { month: "long", year: "numeric" })}</p>

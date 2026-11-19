@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 import { q } from "@/services/queries";
 import type { StoryFormat } from "@/types";
 
-export const Route = createFileRoute("/zen/stories/")({
+export const Route = createFileRoute("/zen/healing-out-loud/")({
   head: () => ({
     meta: [
       { title: "Healing Out Loud — Zen Space | MAZ" },

@@ -20,7 +20,7 @@ export const mainNav = [
 export const zenNav = [
   { to: "/zen", label: "Overview", exact: true },
   { to: "/zen/learn", label: "Learn" },
-  { to: "/zen/stories", label: "Healing Out Loud" },
+  { to: "/zen/healing-out-loud", label: "Healing Out Loud" },
   { to: "/zen/confessions", label: "Confessions" },
   { to: "/zen/connect", label: "Connect" },
   { to: "/zen/events", label: "Events" },

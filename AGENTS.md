@@ -40,3 +40,4 @@ use the editor.
 - 3D is CSS-only (`components/brand`), gated by `usePointerTilt` for reduced motion/touch — avoids heavy WebGL deps.
 - Pages load data with route `loader` + `ensureQueryData`, components with `useSuspenseQuery`.
 - Architecture and API contract are documented in `docs/`; update them when structure changes.
+- Never name route files with `.stories.` in them: the preview bundler skips them like Storybook files (Healing Out Loud lives at `/zen/healing-out-loud`).

@@ -27,7 +27,7 @@ export const Route = createFileRoute("/zen/")({
 
 const areas = [
   { to: "/zen/learn", title: "Learn", text: "Articles and guides for everyday wellbeing.", icon: BookOpen, tone: "bg-tint-olive text-tint-olive-foreground" },
-  { to: "/zen/stories", title: "Healing Out Loud", text: "Lessons people wish they'd heard sooner.", icon: Feather, tone: "bg-tint-clay text-tint-clay-foreground" },
+  { to: "/zen/healing-out-loud", title: "Healing Out Loud", text: "Lessons people wish they'd heard sooner.", icon: Feather, tone: "bg-tint-clay text-tint-clay-foreground" },
   { to: "/zen/confessions", title: "Confessions", text: "Say it anonymously. Be met with kindness.", icon: HandHeart, tone: "bg-tint-lemon text-tint-lemon-foreground" },
   { to: "/zen/connect", title: "Connect", text: "Conversations with people who get it.", icon: MessageCircle, tone: "bg-tint-lagoon text-tint-lagoon-foreground" },
   { to: "/zen/events", title: "Events", text: "Talks, workshops, retreats and more.", icon: CalendarDays, tone: "bg-tint-honey text-tint-honey-foreground" },

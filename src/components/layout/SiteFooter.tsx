@@ -8,7 +8,7 @@ const columns = [
     title: "Zen Space",
     links: [
       { to: "/zen/learn", label: "Learn" },
-      { to: "/zen/stories", label: "Healing Out Loud" },
+      { to: "/zen/healing-out-loud", label: "Healing Out Loud" },
       { to: "/zen/events", label: "Events" },
       { to: "/zen/help", label: "Find Help" },
     ],
@@ -17,9 +17,9 @@ const columns = [
     title: "MAZ Shop",
     links: [
       { to: "/shop", label: "Shop home" },
-      { to: "/shop/category/hoodies", label: "Hoodies" },
-      { to: "/shop/category/t-shirts", label: "T-shirts" },
-      { to: "/shop/category/tote-bags", label: "Tote bags" },
+      { to: "/shop/category/$slug", slug: "hoodies", label: "Hoodies" },
+      { to: "/shop/category/$slug", slug: "t-shirts", label: "T-shirts" },
+      { to: "/shop/category/$slug", slug: "tote-bags", label: "Tote bags" },
     ],
   },
   {
@@ -53,10 +53,16 @@ export function SiteFooter() {
             <h2 className="eyebrow mb-4 text-honey">{col.title}</h2>
             <ul className="space-y-2.5">
               {col.links.map((l) => (
-                <li key={l.to}>
-                  <Link to={l.to} className="text-sm opacity-80 transition-opacity hover:opacity-100 hover:underline">
-                    {l.label}
-                  </Link>
+                <li key={l.label}>
+                  {"slug" in l ? (
+                    <Link to="/shop/category/$slug" params={{ slug: l.slug }} className="text-sm opacity-80 transition-opacity hover:opacity-100 hover:underline">
+                      {l.label}
+                    </Link>
+                  ) : (
+                    <Link to={l.to} className="text-sm opacity-80 transition-opacity hover:opacity-100 hover:underline">
+                      {l.label}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>

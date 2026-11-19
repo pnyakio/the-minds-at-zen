@@ -15,7 +15,7 @@ export function StoryCard({ story, featured }: { story: Story; featured?: boolea
   const tone = formatTone[story.format];
   return (
     <Link
-      to="/zen/stories/$slug"
+      to="/zen/healing-out-loud/$slug"
       params={{ slug: story.slug }}
       className={cn("group card-lift flex flex-col overflow-hidden rounded-3xl", story.image ? "bg-card shadow-soft" : tone.surface, featured && "md:flex-row")}
     >

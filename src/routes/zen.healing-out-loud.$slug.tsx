@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { StoryCard } from "@/components/zen/StoryCard";
 import { q } from "@/services/queries";
 
-export const Route = createFileRoute("/zen/stories/$slug")({
+export const Route = createFileRoute("/zen/healing-out-loud/$slug")({
   loader: async ({ context: { queryClient }, params }) => {
     const story = await queryClient.ensureQueryData(q.story(params.slug));
     if (!story) throw notFound();
@@ -41,7 +41,7 @@ function StoryPage() {
   return (
     <article className="py-8 md:py-12">
       <div className="container-maz max-w-3xl">
-        <Link to="/zen/stories" className="inline-flex items-center gap-1 text-sm font-semibold text-muted-foreground hover:text-foreground"><ChevronLeft className="h-4 w-4" /> All stories</Link>
+        <Link to="/zen/healing-out-loud" className="inline-flex items-center gap-1 text-sm font-semibold text-muted-foreground hover:text-foreground"><ChevronLeft className="h-4 w-4" /> All stories</Link>
         <div className="mt-6 space-y-4">
           <div className="flex flex-wrap gap-2"><Badge variant="clay">{s.format}</Badge><Badge variant="outline">{s.theme}</Badge></div>
           <h1 className="font-display text-4xl leading-tight md:text-6xl">{s.title}</h1>
