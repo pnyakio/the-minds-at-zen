@@ -7,8 +7,13 @@ export const siteConfig = {
   /** Currency is a placeholder decision until pricing is confirmed. */
   currency: "KES",
   locale: "en-KE",
-  /** Base URL for opted-in NestJS service reads. */
-  apiBaseUrl: (import.meta.env["VITE_API_URL"] as string | undefined) ?? "",
+  /**
+   * Base URL for opted-in NestJS service reads.
+   * Defaults to the deployed backend; `VITE_API_URL` (e.g. `.env.local` pointing at
+   * `http://localhost:3000/v1`, or an empty value for mock data) overrides it.
+   */
+  apiBaseUrl:
+    (import.meta.env["VITE_API_URL"] as string | undefined) ?? "https://maz-api-v38d.onrender.com/v1",
 };
 
 export const mainNav = [
