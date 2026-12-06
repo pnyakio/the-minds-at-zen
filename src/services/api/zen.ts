@@ -6,8 +6,14 @@ import { confessions, stories } from "@/mocks/stories";
 import { withMock } from "./client";
 
 // GET /zen/articles, GET /zen/articles/:slug
-export const getArticles = () => withMock("/zen/articles", () => articles);
-export const getArticle = (slug: string) => withMock(`/zen/articles/${slug}`, () => articles.find((a) => a.slug === slug) ?? null);
+export const getArticles = () =>
+  withMock("/zen/articles", () => articles, { useApi: true });
+export const getArticle = (slug: string) =>
+  withMock(
+    `/zen/articles/${encodeURIComponent(slug)}`,
+    () => articles.find((a) => a.slug === slug) ?? null,
+    { useApi: true, notFoundAsNull: true },
+  );
 
 // GET /zen/stories, GET /zen/stories/:slug
 export const getStories = () => withMock("/zen/stories", () => stories);

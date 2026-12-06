@@ -100,8 +100,9 @@ docs/                 this file + API_INTEGRATION.md
 
 ## 8. Future NestJS API
 
-See `docs/API_INTEGRATION.md`. `services/api/client.ts` returns mock data while `VITE_API_URL`
-is empty; set it and the same functions call the REST API.
+See `docs/API_INTEGRATION.md`. `services/api/client.ts` uses mocks by default;
+individual service reads opt into the REST API with `VITE_API_URL` configured.
+Currently only Shop reads and Zen article reads are opted in.
 
 ## Conflicts & open decisions
 

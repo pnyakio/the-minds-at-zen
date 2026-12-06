@@ -7,7 +7,7 @@ export const siteConfig = {
   /** Currency is a placeholder decision until pricing is confirmed. */
   currency: "KES",
   locale: "en-KE",
-  /** Base URL for the future NestJS REST API. Set VITE_API_URL to enable real requests. */
+  /** Base URL for opted-in NestJS service reads. */
   apiBaseUrl: (import.meta.env["VITE_API_URL"] as string | undefined) ?? "",
 };
 
