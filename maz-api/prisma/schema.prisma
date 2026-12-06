@@ -1,0 +1,106 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Tone {
+  olive
+  honey
+  clay
+  lagoon
+  lemon
+  espresso
+  linen
+}
+
+enum ProductStatus {
+  AVAILABLE
+  COMING_SOON
+  ARCHIVED
+}
+
+enum ContentStatus {
+  DRAFT
+  PENDING_REVIEW
+  PUBLISHED
+  REJECTED
+  REMOVED
+}
+
+model ProductCategory {
+  slug       String    @id
+  name       String
+  tagline    String
+  imagePath  String
+  imageAlt   String
+  tone       Tone
+  comingSoon Boolean   @default(false)
+  sortOrder  Int       @default(0)
+  products   Product[]
+}
+
+model Product {
+  id                 String          @id @default(cuid())
+  slug               String          @unique
+  name               String
+  categorySlug       String
+  shortDescription   String
+  description        String
+  details            String[]
+  priceAmount        Int
+  currency           String          @default("KES")
+  priceIsPlaceholder Boolean         @default(true)
+  status             ProductStatus   @default(AVAILABLE)
+  featured           Boolean         @default(false)
+  sizes              String[]
+  sortOrder          Int             @default(0)
+  category           ProductCategory @relation(fields: [categorySlug], references: [slug])
+  images             ProductImage[]
+  colours            ProductColour[]
+
+  @@index([categorySlug, status])
+}
+
+model ProductImage {
+  id        String  @id @default(cuid())
+  productId String
+  imagePath String
+  alt       String
+  position  Int     @default(0)
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId, position])
+}
+
+model ProductColour {
+  id        String  @id @default(cuid())
+  productId String
+  name      String
+  swatch    Tone
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId])
+}
+
+model Article {
+  id          String        @id @default(cuid())
+  slug        String        @unique
+  title       String
+  excerpt     String
+  topic       String
+  kind        String
+  readMinutes Int
+  author      String
+  publishedAt DateTime?
+  imagePath   String
+  imageAlt    String
+  body        String[]
+  status      ContentStatus @default(DRAFT)
+
+  @@index([status, publishedAt])
+  @@index([topic, kind])
+}
