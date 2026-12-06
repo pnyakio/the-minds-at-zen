@@ -167,11 +167,29 @@ The e2e suite exercises the HTTP application with a mocked Prisma provider; it i
 
 ## Screenshots
 
-Screenshots have not yet been added. Replace these placeholders with captured images before submission:
+## Screenshots
 
-- **Home page:** add `docs/screenshots/home.png`
-- **Shop catalogue/product detail:** add `docs/screenshots/shop.png`
-- **Zen Space Learn/article detail:** add `docs/screenshots/zen-learn.png`
+The following screenshots show the MAZ prototype's main interface and user experience.
+
+### Home and Shop
+
+![MAZ landing page](docs/screenshots/landingpage.jpeg)
+
+![MAZ Shop catalogue](docs/screenshots/shop.jpeg)
+
+![Product details](docs/screenshots/Productdetails.jpeg)
+
+### Zen Space
+
+![Healing Out Loud](docs/screenshots/healingoutloud.jpeg)
+
+![Grow section](docs/screenshots/grow.jpeg)
+
+### Additional interface screens
+
+Other captured screens include the cart, Connect, Events, Confessions, and individual product views. These are available in [`docs/screenshots/`](docs/screenshots/).
+
+*Screenshots document the prototype interface. Refer to the feature scope and limitations above for implementation status.*
 
 ## Documentation
 
