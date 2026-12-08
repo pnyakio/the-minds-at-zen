@@ -195,7 +195,6 @@ Other captured screens include the cart, Connect, Events, Confessions, and indiv
 
 - [Frontend architecture](docs/ARCHITECTURE.md)
 - [API integration](docs/API_INTEGRATION.md)
-- [Backend specification](docs/BACKEND-PROJECT-SPEC.md)
 - [Deployment guide](DEPLOYMENT.md)
 - [Contribution history](CONTRIBUTIONS.md)
 - [Backend setup and scope](maz-api/README.md)
